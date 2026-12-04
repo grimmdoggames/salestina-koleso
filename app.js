@@ -181,7 +181,7 @@
     const W = cv.clientWidth; const H = cv.clientHeight;
     cv.width = W * dpr; cv.height = H * dpr; ctx.scale(dpr, dpr);
     const colors = ['#f5c451', '#fff3c4', '#c8102e', '#ff4b5c', '#2bd47a', '#ffffff'];
-    const cx = W / 2; const cy = H / 2;
+    const wr = $('.wheel').getBoundingClientRect(); const cx = wr.left + wr.width / 2; const cy = wr.top + wr.height / 2; // из центра колеса
     const rnd = (a, b) => a + Math.random() * (b - a); // для полёта конфетти криптослучай не нужен
     const parts = Array.from({ length: 260 }, () => {
       const ang = rnd(0, Math.PI * 2); const sp = rnd(4, 13);
