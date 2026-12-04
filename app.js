@@ -8,12 +8,12 @@
   const STORE_KEY = 'sn-koleso-ny-2026';
   // по часовой стрелке, начиная с сектора под стрелкой; одинаковые подарки не стоят рядом
   const SECTORS = [
-    { label: '−1 000|тенге', money: true, prize: 'скидка 1 000 ₸', title: '−1 000 ₸', sub: 'скидка на одну процедуру' },
+    { label: '1 000₸', money: true, prize: 'скидка 1 000 ₸', title: '−1 000 ₸', sub: 'скидка на одну процедуру' },
     { label: 'Дизайн|в подарок', prize: 'дизайн в подарок', title: 'Дизайн в подарок', sub: 'к одной процедуре', words: true },
-    { label: '−2 000|тенге', money: true, prize: 'скидка 2 000 ₸', title: '−2 000 ₸', sub: 'скидка на одну процедуру' },
-    { label: '−1 000|тенге', money: true, prize: 'скидка 1 000 ₸', title: '−1 000 ₸', sub: 'скидка на одну процедуру' },
+    { label: '2 000₸', money: true, prize: 'скидка 2 000 ₸', title: '−2 000 ₸', sub: 'скидка на одну процедуру' },
+    { label: '1 000₸', money: true, prize: 'скидка 1 000 ₸', title: '−1 000 ₸', sub: 'скидка на одну процедуру' },
     { label: 'Дизайн|в подарок', prize: 'дизайн в подарок', title: 'Дизайн в подарок', sub: 'к одной процедуре', words: true },
-    { label: '−3 000|тенге', money: true, prize: 'скидка 3 000 ₸', title: '−3 000 ₸', sub: 'скидка на одну процедуру' },
+    { label: '3 000₸', money: true, prize: 'скидка 3 000 ₸', title: '−3 000 ₸', sub: 'скидка на одну процедуру' },
   ];
   const N = SECTORS.length;
   const GOLD_SECTORS = [2, 5]; // цвета арта по часовой: красный, зелёный, золото, красный, зелёный, золото
@@ -71,9 +71,9 @@
       const lines = s.label.split('|');
       // на арте сектора 2 и 5 золотые — там надпись тёмно-красная, на красных и зелёных — белая с тенью
       art += `<g transform="rotate(${i * STEP})" class="${GOLD_SECTORS.includes(i) ? 'on-gold' : 'on-dark'}">`;
-      if (lines.length === 1) art += `<text class="label big" x="0" y="-98">${lines[0]}</text>`;
-      else if (s.money) art += `<text class="label mid" x="0" y="-108">${lines[0]}</text><text class="label small" x="0" y="-80">${lines[1]}</text>`;
-      else art += `<text class="label small" x="0" y="-122">${lines[0]}</text><text class="label small" x="0" y="-97">${lines[1]}</text>`;
+      if (s.money) art += `<text class="label money" x="0" y="-104">${lines[0].replace('₸', '<tspan class="cur-svg">₸</tspan>')}</text>`;
+      else if (lines.length === 1) art += `<text class="label big" x="0" y="-98">${lines[0]}</text>`;
+      else art += `<text class="label small" x="0" y="-128">${lines[0]}</text><text class="label small" x="0" y="-105">${lines[1]}</text>`;
       art += '</g>';
     });
     art += '</g>';
