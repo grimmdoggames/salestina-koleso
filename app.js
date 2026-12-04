@@ -147,7 +147,7 @@
   // ---------- результат ----------
   function waLink(r) {
     const s = SECTORS[r.sector];
-    const text = `Здравствуйте, Кристина! Я покрутила новогоднее колесо и выиграла: ${s.prize}. Мой код: ${r.code}. Хочу записаться на маникюр.`;
+    const text = `Здравствуйте, Кристина! Я покрутила колесо фортуны и выиграла: ${s.prize}. Мой код: ${r.code}. Хочу записаться на маникюр.`;
     return `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(text)}`;
   }
 
