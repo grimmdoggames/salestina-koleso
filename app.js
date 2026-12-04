@@ -8,12 +8,12 @@
   const STORE_KEY = 'sn-koleso-ny-2026';
   // по часовой стрелке, начиная с сектора под стрелкой; одинаковые подарки не стоят рядом
   const SECTORS = [
-    { label: '−5%', prize: 'скидка 5%', title: '−5%', sub: 'скидка на одну процедуру' },
+    { label: '−1 000|тенге', money: true, prize: 'скидка 1 000 ₸', title: '−1 000 ₸', sub: 'скидка на одну процедуру' },
     { label: 'Дизайн|в подарок', prize: 'дизайн в подарок', title: 'Дизайн в подарок', sub: 'к одной процедуре', words: true },
-    { label: '−10%', prize: 'скидка 10%', title: '−10%', sub: 'скидка на одну процедуру' },
-    { label: '−5%', prize: 'скидка 5%', title: '−5%', sub: 'скидка на одну процедуру' },
+    { label: '−2 000|тенге', money: true, prize: 'скидка 2 000 ₸', title: '−2 000 ₸', sub: 'скидка на одну процедуру' },
+    { label: '−1 000|тенге', money: true, prize: 'скидка 1 000 ₸', title: '−1 000 ₸', sub: 'скидка на одну процедуру' },
     { label: 'Дизайн|в подарок', prize: 'дизайн в подарок', title: 'Дизайн в подарок', sub: 'к одной процедуре', words: true },
-    { label: '−15%', prize: 'скидка 15%', title: '−15%', sub: 'скидка на одну процедуру' },
+    { label: '−3 000|тенге', money: true, prize: 'скидка 3 000 ₸', title: '−3 000 ₸', sub: 'скидка на одну процедуру' },
   ];
   const N = SECTORS.length;
   const GOLD_SECTORS = [2, 5]; // цвета арта по часовой: красный, зелёный, золото, красный, зелёный, золото
@@ -72,6 +72,7 @@
       // на арте сектора 2 и 5 золотые — там надпись тёмно-красная, на красных и зелёных — белая с тенью
       art += `<g transform="rotate(${i * STEP})" class="${GOLD_SECTORS.includes(i) ? 'on-gold' : 'on-dark'}">`;
       if (lines.length === 1) art += `<text class="label big" x="0" y="-98">${lines[0]}</text>`;
+      else if (s.money) art += `<text class="label mid" x="0" y="-108">${lines[0]}</text><text class="label small" x="0" y="-80">${lines[1]}</text>`;
       else art += `<text class="label small" x="0" y="-122">${lines[0]}</text><text class="label small" x="0" y="-97">${lines[1]}</text>`;
       art += '</g>';
     });
@@ -150,10 +151,13 @@
     return `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(text)}`;
   }
 
+  // знак тенге в наших шрифтах отсутствует — рисуем его тоньше и мельче, чтобы не спорил с цифрами (title — только из SECTORS)
+  function prizeHtml(t) { return t.replace('₸', '<span class="cur">₸</span>'); }
+
   function reveal(r, quiet) {
     const s = SECTORS[r.sector];
     const hub = $('#hub'); const hp = $('#hub-prize');
-    hp.textContent = s.title; hp.classList.toggle('words', !!s.words);
+    hp.innerHTML = prizeHtml(s.title); hp.classList.toggle('words', !!s.words); hp.classList.toggle('money', !!s.money);
     hub.classList.add('is-won');
     // контур выигравшего сектора: там, где сектор реально остановился (место внутри сектора случайное)
     const glow = $('#win-glow');
@@ -161,7 +165,7 @@
     glow.classList.add('on');
     $('#cta').hidden = true;
     $('#lead').textContent = quiet ? 'Колесо уже покручено на этом телефоне — ваш подарок ждёт вас.' : 'Поздравляем! Подарок ваш.';
-    const rp = $('#result-prize'); rp.textContent = s.title; rp.classList.toggle('words', !!s.words);
+    const rp = $('#result-prize'); rp.innerHTML = prizeHtml(s.title); rp.classList.toggle('words', !!s.words);
     $('#result-sub').textContent = s.sub;
     $('#result-code').textContent = r.code;
     $('#wa').href = waLink(r);
