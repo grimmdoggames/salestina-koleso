@@ -64,27 +64,27 @@
 
 @media (min-width: 700px) {
   .stats.page { max-width: 860px; }
-  .stats h1 { font-size: 72px; }
-  .stats .lead { font-size: 20px; max-width: 560px; }
-  .stats .card { padding: 26px 28px 24px; }
-  .chips { gap: 10px; }
-  .chips button { padding: 12px 24px; font-size: 19px; }
-  .dates { font-size: 19px; gap: 16px; margin-top: 16px; }
-  .dates input { font-size: 19px; }
-  .status { font-size: 22px; max-width: 700px; }
-  .grid th, .grid td { padding: 16px 8px; }
-  .grid thead th { font-size: 20px; }
-  .grid thead small { font-size: 14px; }
-  .grid tbody th { font-size: 30px; padding-left: 6px; }
-  .grid td { font-size: 52px; }
-  .grid td small { font-size: 16px; margin-top: 6px; }
-  .grid td.tot { font-size: 60px; }
-  .daily td { font-size: 36px; }
-  .daily tbody th { font-size: 19px; }
-  .funnel { font-size: 20px; margin-top: 18px; }
-  .card h2, .notes h2 { font-size: 22px; }
-  .notes { font-size: 16px; max-width: 700px; }
-  .foot { font-size: 15px; }
+  .stats h1 { font-size: 50.5px; }
+  .stats .lead { font-size: 16px; max-width: 560px; }
+  .stats .card { padding: 18px 19.5px 17px; }
+  .chips { gap: 7px; }
+  .chips button { padding: 8.5px 17px; font-size: 15px; }
+  .dates { font-size: 15px; gap: 11px; margin-top: 11px; }
+  .dates input { font-size: 15px; }
+  .status { font-size: 17px; max-width: 700px; }
+  .grid th, .grid td { padding: 11px 5.5px; }
+  .grid thead th { font-size: 14px; }
+  .grid thead small { font-size: 11.5px; }
+  .grid tbody th { font-size: 21px; padding-left: 6px; }
+  .grid td { font-size: 36.5px; }
+  .grid td small { font-size: 12.5px; margin-top: 4px; }
+  .grid td.tot { font-size: 42px; }
+  .daily td { font-size: 25px; }
+  .daily tbody th { font-size: 13.5px; }
+  .funnel { font-size: 15px; margin-top: 12.5px; }
+  .card h2, .notes h2 { font-size: 15.5px; }
+  .notes { font-size: 14px; max-width: 700px; }
+  .foot { font-size: 13px; }
 }
 
 /* Алекс 17.12.2026: на компьютере растянуть до 1440 px */
@@ -92,37 +92,37 @@
   .stats.page { max-width: 1440px; padding-left: 40px; padding-right: 40px;
     display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
   .stats.page > .top, .stats.page > .period, .stats.page > .status, .stats.page > #summary, .stats.page > .foot { grid-column: 1 / -1; }
-  .stats h1 { font-size: 84px; }
-  .stats .lead { font-size: 22px; max-width: 760px; }
-  .stats .period { display: flex; align-items: center; justify-content: center; gap: 28px; flex-wrap: wrap; width: 100%; }
+  .stats h1 { font-size: 59px; }
+  .stats .lead { font-size: 17px; max-width: 760px; }
+  .stats .period { display: flex; align-items: center; justify-content: center; gap: 19.5px; flex-wrap: wrap; width: 100%; }
   .stats .period .dates { margin-top: 0; }
-  .chips button { font-size: 21px; padding: 13px 28px; }
-  .dates, .dates input { font-size: 21px; }
-  .status { font-size: 26px; max-width: none; margin-top: 22px; }
-  .stats #summary { padding: 30px 40px 28px; }
-  .grid th, .grid td { padding: 20px 12px; }
-  .grid thead th { font-size: 26px; }
-  .grid thead small { font-size: 16px; }
-  .grid tbody th { font-size: 40px; padding-left: 10px; }
-  .grid td { font-size: 72px; }
-  .grid td small { font-size: 19px; margin-top: 8px; }
-  .grid td.tot { font-size: 84px; }
-  .funnel { font-size: 24px; margin-top: 22px; }
-  .stats.page > #days, .stats.page > .notes { margin-top: 24px; max-width: none; }
-  .daily th, .daily td { padding: 12px 10px; }
-  .daily thead th { font-size: 20px; }
-  .daily td { font-size: 40px; }
-  .daily tbody th { font-size: 20px; }
-  .notes { font-size: 18px; text-align: left; padding: 10px 8px; }
-  .notes h2 { text-align: center; font-size: 24px; margin-bottom: 12px; }
-  .notes p { margin-bottom: 10px; }
-  .foot { font-size: 17px; }
+  .chips button { font-size: 16px; padding: 9px 19.5px; }
+  .dates, .dates input { font-size: 16px; }
+  .status { font-size: 18px; max-width: none; margin-top: 15.5px; }
+  .stats #summary { padding: 21px 28px 19.5px; }
+  .grid th, .grid td { padding: 14px 8.5px; }
+  .grid thead th { font-size: 18px; }
+  .grid thead small { font-size: 12.5px; }
+  .grid tbody th { font-size: 28px; padding-left: 10px; }
+  .grid td { font-size: 50.5px; }
+  .grid td small { font-size: 13.5px; margin-top: 5.5px; }
+  .grid td.tot { font-size: 59px; }
+  .funnel { font-size: 17px; margin-top: 15.5px; }
+  .stats.page > #days, .stats.page > .notes { margin-top: 17px; max-width: none; }
+  .daily th, .daily td { padding: 8.5px 7px; }
+  .daily thead th { font-size: 15px; }
+  .daily td { font-size: 28px; }
+  .daily tbody th { font-size: 15px; }
+  .notes { font-size: 15px; text-align: left; padding: 7px 5.5px; }
+  .notes h2 { text-align: center; font-size: 17px; margin-bottom: 8.5px; }
+  .notes p { margin-bottom: 7px; }
+  .foot { font-size: 14px; }
 }
 @media (min-width: 1100px) {
   .stats.page > #days[hidden] + .notes { grid-column: 1 / -1; max-width: 900px; justify-self: center; }
-  .stats .brandline { font-size: 14px; }
+  .stats .brandline { font-size: 13px; }
 }
-@media (min-width: 700px) and (max-width: 1099px) { .stats .brandline { font-size: 12.5px; } }
+@media (min-width: 700px) and (max-width: 1099px) { .stats .brandline { font-size: 12px; } }
 @media (min-width: 1100px) {
   .stats.page > .card { width: 100%; margin-left: 0; margin-right: 0; }
   .stats.page > #days[hidden] + .notes { justify-self: center; }
