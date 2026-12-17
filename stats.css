@@ -39,3 +39,91 @@
 .funnel b { color: var(--gold-hi); font-weight: 400; }
 
 .notes { margin-top: 24px; }
+
+/* 17.12.2026 Алекс: «всё крупнее» — данные читались мелко */
+.stats.page { max-width: 560px; }
+.stats .card { max-width: 100%; padding: 20px 14px 18px; }
+.stats .lead { font-size: 16px; max-width: 380px; }
+.chips button { padding: 10px 18px; font-size: 16px; }
+.dates { font-size: 16px; }
+.dates input { font-size: 16px; padding: 8px 10px; width: 10em; }
+.status { font-size: 17px; max-width: 420px; }
+.grid { font-size: 16px; }
+.grid th, .grid td { padding: 12px 4px; }
+.grid thead th { font-size: 15px; }
+.grid thead small { font-size: 11.5px; }
+.grid tbody th { font-size: 21px; }
+.grid td { font-size: 34px; }
+.grid td small { font-size: 12.5px; margin-top: 5px; }
+.grid td.tot { font-size: 40px; }
+.daily td { font-size: 26px; }
+.daily tbody th { font-size: 15px; }
+.funnel { font-size: 16px; }
+.card h2, .notes h2 { font-size: 18px; }
+.notes { font-size: 14px; max-width: 460px; }
+
+@media (min-width: 700px) {
+  .stats.page { max-width: 860px; }
+  .stats h1 { font-size: 72px; }
+  .stats .lead { font-size: 20px; max-width: 560px; }
+  .stats .card { padding: 26px 28px 24px; }
+  .chips { gap: 10px; }
+  .chips button { padding: 12px 24px; font-size: 19px; }
+  .dates { font-size: 19px; gap: 16px; margin-top: 16px; }
+  .dates input { font-size: 19px; }
+  .status { font-size: 22px; max-width: 700px; }
+  .grid th, .grid td { padding: 16px 8px; }
+  .grid thead th { font-size: 20px; }
+  .grid thead small { font-size: 14px; }
+  .grid tbody th { font-size: 30px; padding-left: 6px; }
+  .grid td { font-size: 52px; }
+  .grid td small { font-size: 16px; margin-top: 6px; }
+  .grid td.tot { font-size: 60px; }
+  .daily td { font-size: 36px; }
+  .daily tbody th { font-size: 19px; }
+  .funnel { font-size: 20px; margin-top: 18px; }
+  .card h2, .notes h2 { font-size: 22px; }
+  .notes { font-size: 16px; max-width: 700px; }
+  .foot { font-size: 15px; }
+}
+
+/* Алекс 17.12.2026: на компьютере растянуть до 1440 px */
+@media (min-width: 1100px) {
+  .stats.page { max-width: 1440px; padding-left: 40px; padding-right: 40px;
+    display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  .stats.page > .top, .stats.page > .period, .stats.page > .status, .stats.page > #summary, .stats.page > .foot { grid-column: 1 / -1; }
+  .stats h1 { font-size: 84px; }
+  .stats .lead { font-size: 22px; max-width: 760px; }
+  .stats .period { display: flex; align-items: center; justify-content: center; gap: 28px; flex-wrap: wrap; width: 100%; }
+  .stats .period .dates { margin-top: 0; }
+  .chips button { font-size: 21px; padding: 13px 28px; }
+  .dates, .dates input { font-size: 21px; }
+  .status { font-size: 26px; max-width: none; margin-top: 22px; }
+  .stats #summary { padding: 30px 40px 28px; }
+  .grid th, .grid td { padding: 20px 12px; }
+  .grid thead th { font-size: 26px; }
+  .grid thead small { font-size: 16px; }
+  .grid tbody th { font-size: 40px; padding-left: 10px; }
+  .grid td { font-size: 72px; }
+  .grid td small { font-size: 19px; margin-top: 8px; }
+  .grid td.tot { font-size: 84px; }
+  .funnel { font-size: 24px; margin-top: 22px; }
+  .stats.page > #days, .stats.page > .notes { margin-top: 24px; max-width: none; }
+  .daily th, .daily td { padding: 12px 10px; }
+  .daily thead th { font-size: 20px; }
+  .daily td { font-size: 40px; }
+  .daily tbody th { font-size: 20px; }
+  .notes { font-size: 18px; text-align: left; padding: 10px 8px; }
+  .notes h2 { text-align: center; font-size: 24px; margin-bottom: 12px; }
+  .notes p { margin-bottom: 10px; }
+  .foot { font-size: 17px; }
+}
+@media (min-width: 1100px) {
+  .stats.page > #days[hidden] + .notes { grid-column: 1 / -1; max-width: 900px; justify-self: center; }
+  .stats .brandline { font-size: 14px; }
+}
+@media (min-width: 700px) and (max-width: 1099px) { .stats .brandline { font-size: 12.5px; } }
+@media (min-width: 1100px) {
+  .stats.page > .card { width: 100%; margin-left: 0; margin-right: 0; }
+  .stats.page > #days[hidden] + .notes { justify-self: center; }
+}

@@ -20,8 +20,11 @@
   }
   const src = ((new URLSearchParams(location.search).get('src') || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 20) || 'other').toLowerCase();
 
+  // локальный просмотр (localhost) в статистику не пишем
+  const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+
   function track(e) {
-    if (!ENDPOINT) return;
+    if (!ENDPOINT || LOCAL) return;
     const body = JSON.stringify({ e, s: src, v: deviceId() });
     try {
       // text/plain — без предварительного запроса CORS; sendBeacon доходит, даже если человек уходит со страницы
