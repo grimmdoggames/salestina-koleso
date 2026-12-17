@@ -1,0 +1,41 @@
+/* Страница статистики колеса — поверх styles.css колеса. */
+.stats h1 { font-size: 42px; }
+.stats .lead { min-height: 0; max-width: 320px; }
+
+.card { margin: 18px auto 0; max-width: 440px; padding: 16px 12px 14px; border-radius: 20px; text-align: left;
+  background: linear-gradient(180deg, rgba(40, 14, 10, .92), rgba(16, 8, 6, .95));
+  box-shadow: 0 0 0 1px rgba(245, 196, 81, .55), 0 0 0 5px rgba(245, 196, 81, .1), 0 14px 36px rgba(0, 0, 0, .55); }
+.card h2 { margin: 0 0 10px; text-align: center; font: 500 15px/1 var(--serif); letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.chips button { padding: 8px 14px; border-radius: 30px; font-size: 13.5px; color: var(--muted);
+  box-shadow: 0 0 0 1px rgba(245, 196, 81, .45); background: rgba(255, 255, 255, .03); }
+.chips button[aria-pressed="true"] { color: #fff; background: linear-gradient(180deg, var(--red-hi), var(--red) 55%, #8a0a1f);
+  box-shadow: 0 0 0 2px var(--gold), 0 6px 18px rgba(200, 16, 46, .45); }
+.chips button:focus-visible, .dates input:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
+.dates { display: flex; gap: 10px; justify-content: center; margin-top: 12px; font-size: 13px; color: var(--muted); }
+.dates label { display: flex; align-items: center; gap: 6px; }
+.dates input { font: inherit; font-size: 14px; color: var(--text); background: rgba(0, 0, 0, .35); border: 1px solid rgba(245, 196, 81, .5);
+  border-radius: 10px; padding: 6px 8px; min-width: 0; width: 9.6em; color-scheme: dark; }
+
+.status { margin: 16px auto 0; max-width: 340px; font-size: 14px; color: var(--muted); min-height: 1.5em; }
+.status.err { color: #ffb3bb; }
+
+.grid { width: 100%; border-collapse: collapse; font-size: 14px; }
+.grid th, .grid td { padding: 9px 4px; text-align: center; vertical-align: middle; }
+.grid thead th { font: 400 12px/1.2 var(--sans); color: var(--gold); letter-spacing: .02em; border-bottom: 1px solid rgba(245, 196, 81, .35); }
+.grid thead small { display: block; margin-top: 2px; font-size: 10px; color: rgba(217, 199, 168, .7); letter-spacing: 0; }
+.grid tbody tr + tr td, .grid tbody tr + tr th { border-top: 1px solid rgba(245, 196, 81, .14); }
+.grid tbody th { text-align: left; font: 500 17px/1.1 var(--serif); color: var(--text); padding-left: 2px; }
+.grid td { font: 500 24px/1 var(--serif); color: var(--gold-hi); }
+.grid td small { display: block; margin-top: 3px; font: 400 10.5px/1 var(--sans); color: var(--muted); }
+.grid .tot { background: rgba(245, 196, 81, .08); }
+.grid td.tot { font-size: 28px; text-shadow: 0 0 18px rgba(245, 196, 81, .45); }
+.grid td.zero { color: rgba(217, 199, 168, .45); }
+.daily td, .daily th { padding: 7px 4px; }
+.daily td { font-size: 19px; }
+.daily tbody th { font: 400 13.5px/1 var(--sans); color: var(--muted); }
+.funnel { margin: 12px 4px 0; text-align: center; font-size: 13px; color: var(--muted); }
+.funnel b { color: var(--gold-hi); font-weight: 400; }
+
+.notes { margin-top: 24px; }

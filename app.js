@@ -24,8 +24,9 @@
   const wheel = $('#wheel');
   const svg = $('#wheel-svg');
   const spinBtn = $('#spin');
+  const track = (e) => { try { window.snMetrics && window.snMetrics.track(e); } catch { /* без счётчика */ } };
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // метка источника (?src=flyer / ?src=ig) — пока просто сохраняется вместе с результатом
+  // метка источника (?src=flyer / ?src=ig) — сохраняется с результатом; в счётчик её отправляет metrics.js
   const src = (new URLSearchParams(location.search).get('src') || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 20) || null;
 
   // ---------- честный случай ----------
@@ -129,6 +130,7 @@
     const final = base + 360 * (turns + 1) + ((((-sector * STEP - offset) % 360) + 360) % 360);
     const record = { v: 1, sector, code, rot: final, at: new Date().toISOString(), src };
     save(record); // сохраняем до анимации: перезагрузка во время вращения не даёт второй попытки
+    track('spin');
 
     if (reduce) {
       setRot(final);
@@ -210,4 +212,5 @@
   const saved = load();
   if (saved) { setRot(((saved.rot % 360) + 360) % 360); reveal(saved, true); }
   spinBtn.addEventListener('click', spin);
+  $('#wa').addEventListener('click', () => track('wa'));
 })();
